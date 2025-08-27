@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ร้านออนไลน์สไตล์มายคราฟ</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+
+    header {
+      background-color: #330000;
+      padding: 20px;
+      text-align: center;
+      font-size: 2em;
+      font-weight: bold;
+      border-bottom: 4px solid #ff0000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #1a0000;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 20px;
+      margin: 0 10px;
+      background-color: #260000;
+      border: 2px solid #ff0000;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      background-color: #ff0000;
+      color: #000;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background-color: #2b2b2b;
+      border: 3px solid #ff0000;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 0 15px #ff0000;
+    }
+
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 2px solid #fff;
+    }
+
+    .product h3 {
+      margin: 0 0 10px;
+      font-size: 1.2em;
+    }
+
+    .product p {
+      margin: 0 0 10px;
+      font-size: 0.9em;
+    }
+
+    .product button {
+      padding: 10px 15px;
+      background-color: #ff0000;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .discount {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #260000;
+      border: 2px dashed #ff0000;
+      text-align: center;
+    }
+
+    .discount input {
+      padding: 10px;
+      width: 200px;
+      font-size: 1em;
+      border: 2px solid #ff0000;
+      margin-right: 10px;
+      background-color: #1a1a1a;
+      color: white;
+    }
+
+    .discount button {
+      padding: 10px 20px;
+      background-color: #ff0000;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 50px;
+      background-color: #330000;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>ร้านมายคราฟมอลล์</header>
+
+  <nav>
+    <a href="#">หน้าแรก</a>
+    <a href="#">สินค้า</a>
+    <a href="#">โปรโมชั่น</a>
+    <a href="#">ตะกร้าสินค้า</a>
+    <a href="#">ติดต่อเรา</a>
+  </nav>
+
+  <div class="container">
+    <h2>สินค้าแนะนำ</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://via.placeholder.com/200x150.png?text=ไอเทม+1" alt="สินค้า 1">
+        <h3>ดาบเพชร</h3>
+        <p>ราคา: 500 บาท</p>
+        <button>เพิ่มลงตะกร้า</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/200x150.png?text=ไอเทม+2" alt="สินค้า 2">
+        <h3>หมวกเนเธอร์ไรต์</h3>
+        <p>ราคา: 900 บาท</p>
+        <button>เพิ่มลงตะกร้า</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/200x150.png?text=ไอเทม+3" alt="สินค้า 3">
+        <h3>ชุดเกราะ</h3>
+        <p>ราคา: 1200 บาท</p>
+        <button>เพิ่มลงตะกร้า</button>
+      </div>
+    </div>
+
+    <div class="discount">
+      <h3>ใส่โค้ดส่วนลด</h3>
+      <input type="text" id="discountCode" placeholder="เช่น MINECRAFT10">
+      <button onclick="applyDiscount()">ใช้โค้ด</button>
+      <p id="discountMessage"></p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 ร้านมายคราฟมอลล์ - เว็บไซต์สั่งของออนไลน์สายเกมเมอร์
+  </footer>
+
+  <script>
+    function applyDiscount() {
+      const code = document.getElementById("discountCode").value.trim().toUpperCase();
+      const message = document.getElementById("discountMessage");
+      if (code === "MINECRAFT10") {
+        message.textContent = "โค้ดส่วนลดใช้ได้! รับส่วนลด 10% แล้ว!";
+        message.style.color = "lime";
+      } else {
+        message.textContent = "โค้ดไม่ถูกต้อง หรือหมดอายุ";
+        message.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
